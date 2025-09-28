@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Chicago Pizza Ganganagar — Menu & Order</title>
+  <style>
+    :root{
+      --accent:#d32f2f;
+      --dark:#222;
+      --muted:#666;
+      --card:#fff;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family: "Segoe UI", Roboto, Arial, sans-serif;background:#f7f7f7;color:var(--dark)}
+    header{background:linear-gradient(90deg,#8b0000,#b71c1c);color:#fff;padding:22px 16px;text-align:center}
+    header h1{margin:0;font-size:28px;letter-spacing:1px}
+    header p{margin:6px 0 0;font-weight:600;color:#ffd7a6}
+    .container{max-width:1150px;margin:18px auto;padding:0 16px 60px}
+
+    /* nav/tabs */
+    nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+    .navbtn{background:var(--card);padding:8px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,0.06);cursor:pointer;font-weight:700;border:2px solid transparent}
+    .navbtn.active{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+
+    /* grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:16px}
+    .card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 30px rgba(10,10,10,0.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;display:block}
+    .card .body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .card h3{margin:0;font-size:17px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .price-row{margin-top:8px;font-weight:800;color:var(--dark);font-size:14px}
+    .price-row span{display:inline-block;margin-right:8px;font-weight:700;background:rgba(0,0,0,0.03);padding:4px 8px;border-radius:8px}
+    .actions{display:flex;gap:10px;align-items:center;margin-top:auto}
+    .btn-light{background:transparent;border:1px solid #eee;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:700;color:var(--muted)}
+    .btn-order{background:var(--accent);color:#fff;border:none;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:800;box-shadow:0 8px 22px rgba(211,47,47,0.16)}
+
+    /* order panel */
+    .order-panel{margin-top:36px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.95));border-radius:14px;padding:18px;box-shadow:0 12px 36px rgba(12,12,12,0.06)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .form-grid .full{grid-column:1 / -1}
+    input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;font-size:14px}
+    textarea{min-height:80px;resize:vertical}
+    .whatsapp-btn{background:#25D366;color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+
+    footer{background:#111;color:#fff;text-align:center;padding:22px;margin-top:28px}
+    footer a{color:#ffcc00;text-decoration:none}
+    footer button{margin-top:8px;padding:10px 18px;background:#ffcc00;border:none;border-radius:8px;cursor:pointer;font-weight:700}
+
+    .min-note{background:#fff;padding:8px 12px;border-radius:10px;display:inline-block;margin-left:10px;font-weight:700;color:#b71c1c}
+
+    @media(max-width:720px){
+      .form-grid{grid-template-columns:1fr}
+      .card img{height:150px}
+      header h1{font-size:22px}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍕 Chicago Pizza Ganganagar</h1>
+    <p>Fresh • Hot • Delicious — Full Menu & Quick WhatsApp Order </p>
+  </header>
+
+  <div class="container">
+    <!-- NAV -->
+    <nav id="nav">
+      <div class="navbtn active" data-cat="pizzas">Veg Pizzas</div>
+      <div class="navbtn" data-cat="rolls">Rolls</div>
+      <div class="navbtn" data-cat="pasta">Pasta</div>
+      <div class="navbtn" data-cat="lapizza">LA Pizza</div>
+      <div class="navbtn" data-cat="nonveg">Non-Veg Pizzas</div>
+      <div class="navbtn" data-cat="burger">Burgers</div>
+      <div class="navbtn" data-cat="sandwich">Sandwich</div>
+      <div class="navbtn" data-cat="eco">Eco Combo</div>
+      <div class="navbtn" data-cat="family">Family Combos</div>
+      <div class="navbtn" data-cat="desi">Desi Pizza</div>
+      <div class="navbtn" data-cat="exotic">Exotic Pizza</div>
+      <div class="navbtn" data-cat="breads">Breads</div>
+      <div class="navbtn" data-cat="sides">Sides & Drinks</div>
+      <div class="navbtn" data-cat="eco2">Eco Combo 2</div>
+      <div class="navbtn" data-cat="contact">Contact / Order</div>
+
+    </nav>
+
+    <!-- MENU AREAS -->
+    <div id="menuArea">
+
+      <!-- PIZZAS (full list) -->
+      <div class="grid category" data-cat="pizzas">
+        <!-- Using a mix of user's images and HD images -->
+        <div class="card">
+          <img src="images/WhatsApp Image 2025-09-28 at 12.39.02 PM.jpeg" alt="Chicago Special">
+          <div class="body">
+            <h3>Chicago Special (Large)</h3>
+            <p>Paneer, Capsicum, Olives, Corn — signature Chicago style.</p>
+            <div class="price-row"><span>L – ₹449</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+            <div class="actions">
+              <button class="btn-light" onclick="preview('Chicago Special (Large)')">View</button>
+              <button class="btn-order" data-name="Chicago Special (Large)" onclick="prefill(this)" data-fix="true">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="images/WhatsApp Image 2025-09-28 at 12.39.02 PM (1).jpeg" alt="Margherita">
+          <div class="body">
+            <h3>Margherita (Large)</h3>
+            <p>Classic cheese & tomato — simple and delicious.</p>
+            <div class="price-row"><span>L – ₹249</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+            <div class="actions">
+              <button class="btn-light" onclick="preview('Margherita (Large)')">View</button>
+              <button class="btn-order" data-name="Margherita (Large)" onclick="prefill(this)" data-fix="true">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=90" alt="Paneer Tikka">
+          <div class="body">
+            <h3>Paneer Tikka (Medium)</h3>
+            <p>Tandoori paneer, spicy & smoky.</p>
+            <div class="price-row"><span>M – ₹299</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+            <div class="actions">
+              <button class="btn-light" onclick="preview('Paneer Tikka (Medium)')">View</button>
+              <button class="btn-order" data-name="Paneer Tikka (Medium)" onclick="prefill(this)" data-fix="true">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1605478521830-18f25b367356?auto=format&fit=crop&w=1200&q=90" alt="Cheese n Corn">
+          <div class="body">
+            <h3>Cheese n Corn Pizza</h3>
+            <p>Sweet corn with melting cheese.</p>
+            <div class="price-row"><span>M – ₹230</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+            <div class="actions">
+              <button class="btn-light" onclick="preview('Cheese n Corn Pizza')">View</button>
+              <button class="btn-order" data-name="Cheese n Corn Pizza" onclick="prefill(this)" data-fix="true">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDES -->
+      <div class="grid category" data-cat="sides" style="display:none">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=90" alt="Potato Fries">
+          <div class="body">
+            <h3>Potato Fries</h3>
+            <p>Crispy salted fries.</p>
+            <div class="price-row"><span>₹79</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+            <div class="actions"><button class="btn-order" data-name="Potato Fries" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1601050690592-671c3b1d9a4e?auto=format&fit=crop&w=1200&q=90" alt="Cheesy Fries">
+          <div class="body">
+            <h3>Cheesy Fries</h3>
+            <p>Loaded with cheesy sauce.</p>
+            <div class="price-row"><span>₹129</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+            <div class="actions"><button class="btn-order" data-name="Cheesy Fries" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GARLIC -->
+      <div class="grid category" data-cat="garlic" style="display:none">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1540789257360-4f9fbb9b3f5c?auto=format&fit=crop&w=1200&q=90" alt="Cheese Garlic Bread">
+          <div class="body">
+            <h3>Cheese Garlic Bread</h3>
+            <p>With melted cheese topping.</p>
+            <div class="price-row"><span>₹139</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+            <div class="actions"><button class="btn-order" data-name="Cheese Garlic Bread" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASTA -->
+      <div class="grid category" data-cat="pasta" style="display:none">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?auto=format&fit=crop&w=1200&q=90" alt="White Sauce Pasta">
+          <div class="body">
+            <h3>White Sauce Pasta</h3>
+            <p>Creamy white sauce with herbs.</p>
+            <div class="price-row"><span>₹169</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+            <div class="actions"><button class="btn-order" data-name="White Sauce Pasta" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BURGERS -->
+      <div class="grid category" data-cat="burger" style="display:none">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=1200&q=90" alt="Cheese Burger">
+          <div class="body">
+            <h3>Cheese Burger</h3>
+            <p>Cheesy veg burger loaded with toppings.</p>
+            <div class="price-row"><span>₹95</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+            <div class="actions"><button class="btn-order" data-name="Cheese Burger" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRINKS & SHAKES -->
+      <div class="grid category" data-cat="drinks" style="display:none">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1561043433-aaf687c4cf4b?auto=format&fit=crop&w=1200&q=90" alt="Strawberry Shake">
+          <div class="body">
+            <h3>Strawberry Shake</h3>
+            <p>Fresh strawberry shake.</p>
+            <div class="price-row"><span>₹109</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+            <div class="actions"><button class="btn-order" data-name="Strawberry Shake" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMBOS -->
+      <div class="grid category" data-cat="combos" style="display:none">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1546069901-eacef0df6022?auto=format&fit=crop&w=1200&q=90" alt="Combo 2">
+          <div class="body">
+            <h3>Combo 2</h3>
+            <p>2 Medium Pizza + Garlic Bread + Cold Coffee</p>
+            <div class="price-row"><span>₹315</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+            <div class="actions"><button class="btn-order" data-name="Combo 2" onclick="prefill(this)" data-fix="true">Order Now</button></div>
+          </div>
+        </div>
+      </div>
+
+      
+      <!-- BURGERS -->
+      <div class="grid category" data-cat="burger" style="display:none">
+        <div class="card"><img src="images/burger,jpg.jpg" alt="Potato Burger"><div class="body"><h3>Potato Burger</h3><div class="price-row"><span>₹49</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/burger,jpg.jpg" alt="Cheese Twist Burger"><div class="body"><h3>Cheese Twist Burger</h3><div class="price-row"><span>₹59</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/burger,jpg.jpg" alt="Chipotle Burger"><div class="body"><h3>Chipotle Burger</h3><div class="price-row"><span>₹69</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/burger,jpg.jpg" alt="Achaari Paneer Burger"><div class="body"><h3>Achaari Paneer Burger</h3><div class="price-row"><span>₹79</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/burger,jpg.jpg" alt="Double Tikki Burger"><div class="body"><h3>Double Tikki Burger</h3><div class="price-row"><span>₹99</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/burger,jpg.jpg" alt="Chicago Special Burger"><div class="body"><h3>Chicago Special Burger</h3><div class="price-row"><span>₹89</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+      </div>
+
+      <!-- SANDWICH -->
+      <div class="grid category" data-cat="sandwich" style="display:none">
+        <div class="card"><img src="images/sandwich,jpg.jpg" alt="Pizza Sandwich"><div class="body"><h3>Pizza Sandwich</h3><div class="price-row"><span>₹79</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/sandwich,jpg.jpg" alt="Paneer Sandwich"><div class="body"><h3>Paneer Sandwich</h3><div class="price-row"><span>₹89</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/sandwich,jpg.jpg" alt="Paneer Makhani Sandwich"><div class="body"><h3>Paneer Makhani Sandwich</h3><div class="price-row"><span>₹99</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+      </div>
+
+      <!-- ECO COMBO -->
+      <div class="grid category" data-cat="eco" style="display:none">
+        <div class="card"><h3>Eco Combo</h3><p>1 double topping pizza + cheese twist burger + coldrink 220ml</p><div class="price-row"><span>₹189</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+      </div>
+
+      <!-- FAMILY COMBOS -->
+      <div class="grid category" data-cat="family" style="display:none">
+        <div class="card"><h3>Small Family Combo</h3><p>Small pizza + garlic bread + fries + 2 Pepsi/mocktail + choco lava cake</p><div class="price-row"><span>₹499</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+        <div class="card"><h3>Medium Family Combo</h3><p>Medium pizza + garlic bread + fries + 2 Pepsi/mocktail + choco lava cake</p><div class="price-row"><span>₹749</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+      </div>
+
+      <!-- DESI PIZZA -->
+      <div class="grid category" data-cat="desi" style="display:none">
+        <div class="card"><img src="images/veg_pizza.jpeg" alt="Reshmi Paneer Pizza"><div class="body"><h3>Reshmi Paneer Pizza</h3><div class="price-row"><span>140/180/360/420/490</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/veg_pizza.jpeg" alt="Kadhai Paneer Lababdar"><div class="body"><h3>Kadhai Paneer Lababdar</h3><div class="price-row"><span>140/180/360/420/490</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/veg_pizza.jpeg" alt="Kadhai Paneer Tikka"><div class="body"><h3>Kadhai Paneer Tikka Pizza</h3><div class="price-row"><span>140/180/360/420/490</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/veg_pizza.jpeg" alt="Makhni Paneer Pizza"><div class="body"><h3>Makhni Paneer Pizza</h3><div class="price-row"><span>140/180/360/420/490</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+      </div>
+
+      <!-- EXOTIC PIZZA -->
+      <div class="grid category" data-cat="exotic" style="display:none">
+        <div class="card"><h3>Garden Fresh Pizza</h3></div>
+        <div class="card"><h3>Country Special Pizza</h3></div>
+        <div class="card"><h3>Golden Veg Pizza</h3></div>
+        <div class="card"><h3>Veggie Treat Pizza</h3></div>
+        <div class="card"><h3>Carribbean Pizza</h3></div>
+        <div class="card"><h3>Hawaiian Pizza</h3></div>
+        <div class="card"><h3>Paneer Delight Pizza</h3></div>
+        <div class="card"><h3>Spice Affair Pizza</h3></div>
+      </div>
+
+      <!-- BREADS -->
+      <div class="grid category" data-cat="breads" style="display:none">
+        <div class="card"><h3>Jalapeno and Corn</h3><div class="price-row"><span>₹149</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+        <div class="card"><h3>Red Paprika and Paneer</h3><div class="price-row"><span>₹149</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+        <div class="card"><h3>7 Type Cheese</h3><div class="price-row"><span>₹159</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+        <div class="card"><h3>Cheese Garlic Bread (2 pcs)</h3><div class="price-row"><span>₹99</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+        <div class="card"><h3>Cheese Garlic Bread (4 pcs)</h3><div class="price-row"><span>₹179</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+      </div>
+
+      <!-- SIDES -->
+      <div class="grid category" data-cat="sides" style="display:none">
+        <div class="card"><h3>French Fry / Peri Peri</h3><div class="price-row"><span>₹99</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+        <div class="card"><h3>Potato Wedges</h3><div class="price-row"><span>₹99</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+        <div class="card"><h3>Choco Lava Cake</h3><div class="price-row"><span>₹99</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+        <div class="card"><h3>Cold Coffee</h3><div class="price-row"><span>₹149</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+        <div class="card"><h3>Pepsi</h3><div class="price-row"><span>₹49</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+      </div>
+
+      <!-- ECO COMBO 2 -->
+      <div class="grid category" data-cat="eco2" style="display:none">
+        <div class="card"><h3>Eco Combo 2</h3><p>Any double topping pizza + cheese burger + any mocktail</p><div class="price-row"><span>₹230</span></div><div class="actions"><button class="btn-order" data-name="Item" onclick="prefill(this)" data-fix="true">Order Now</button></div></div>
+      </div>
+
+      
+      <!-- ROLLS -->
+      <div class="grid category" data-cat="rolls" style="display:none">
+        <div class="card"><img src="images/pizza_rolls.jpg.jpg" alt="Pizza Roll"><div class="body"><h3>Pizza Roll</h3><div class="price-row"><span>₹59</span></div><div class="actions"><button class="btn-order" data-name="Pizza Roll" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/pizza_rolls.jpg.jpg" alt="Tandoori Pizza Roll"><div class="body"><h3>Tandoori Pizza Roll</h3><div class="price-row"><span>₹69</span></div><div class="actions"><button class="btn-order" data-name="Tandoori Pizza Roll" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/pizza_rolls.jpg.jpg" alt="Paneer Roll"><div class="body"><h3>Paneer Roll</h3><div class="price-row"><span>₹79</span></div><div class="actions"><button class="btn-order" data-name="Paneer Roll" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/pizza_rolls.jpg.jpg" alt="Tandoori Paneer Roll"><div class="body"><h3>Tandoori Paneer Roll</h3><div class="price-row"><span>₹89</span></div><div class="actions"><button class="btn-order" data-name="Tandoori Paneer Roll" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+      </div>
+
+      <!-- LA PIZZA -->
+      <div class="grid category" data-cat="lapizza" style="display:none">
+        <div class="card"><img src="images/veg_pizza.jpeg" alt="LA Onion Pizza"><div class="body"><h3>LA Onion Pizza</h3><div class="price-row"><span>₹79</span></div><div class="actions"><button class="btn-order" data-name="LA Onion Pizza" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/veg_pizza.jpeg" alt="LA Capsicum Pizza"><div class="body"><h3>LA Capsicum Pizza</h3><div class="price-row"><span>₹89</span></div><div class="actions"><button class="btn-order" data-name="LA Capsicum Pizza" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/veg_pizza.jpeg" alt="LA Golden Corn Pizza"><div class="body"><h3>LA Golden Corn Pizza</h3><div class="price-row"><span>₹99</span></div><div class="actions"><button class="btn-order" data-name="LA Golden Corn Pizza" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+        <div class="card"><img src="images/veg_pizza.jpeg" alt="LA Mushroom Pizza"><div class="body"><h3>LA Mushroom Pizza</h3><div class="price-row"><span>₹99</span></div><div class="actions"><button class="btn-order" data-name="LA Mushroom Pizza" onclick="prefill(this)" data-fix="true">Order Now</button></div></div></div>
+      </div>
+
+      <!-- CONTACT / ORDER PANEL -->
+      <div class="order-panel category" data-cat="contact" style="display:none">
+        <h2>Place Your Order</h2>
+        <p style="color:var(--muted);margin-top:6px">Selected item will prefill below. Replace phone with customer's number & add address. Order will open in WhatsApp.</p>
+
+        <div style="margin-top:12px">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <strong>Selected:</strong>
+            <div id="selectedItem" style="padding:6px 10px;border-radius:8px;background:#fff;border:1px solid #eee;min-width:160px"></div>
+          </div>
+
+          <form onsubmit="event.preventDefault(); placeOrder()" style="margin-top:12px">
+            <div class="form-grid">
+              <div>
+                <label>Item / Pizza</label>
+                <input id="formItem" type="text" placeholder="Item name" required>
+              </div>
+              <div>
+                <label>Size</label>
+                <select id="formSize" required>
+                  <option value="S">S</option>
+                  <option value="M" selected>M</option>
+                  <option value="L">L</option>
+                  <option value="K">K</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Quantity</label>
+                <input id="formQty" type="number" min="1" value="1" required>
+              </div>
+              <div>
+                <label>Customer Phone</label>
+                <input id="formPhone" type="tel" placeholder="+91XXXXXXXXXX" required>
+              </div>
+
+              <div class="full">
+                <label>Delivery Address / Instructions</label>
+                <textarea id="formAddress" placeholder="Full delivery address" required></textarea>
+              </div>
+
+              <div class="full" style="display:flex;gap:10px;align-items:center">
+                <button class="whatsapp-btn" type="button" onclick="placeOrder()">
+                  <svg width="18" viewBox="0 0 24 24" fill="none"><path d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.37 0 .01 5.35.01 12c0 2.11.55 4.17 1.6 5.98L0 24l6.33-1.64A11.95 11.95 0 0 0 12 24c6.63 0 12-5.35 12-12 0-3.2-1.25-6.16-3.48-8.52z" fill="#fff"/></svg>
+                  Place Order on WhatsApp
+                </button>
+                <div style="margin-left:auto;color:var(--muted);font-size:13px">Or press Enter in any field</div>
+              </div>
+
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+    </div> <!-- menuArea -->
+
+    <!-- FOOTER / CONTACT -->
+    <footer style="margin-top:22px">
+      <h3 style="margin:6px 0">📍 Visit / Order Pickup</h3>
+      <p style="margin:6px 0;font-weight:700">Chicago Pizza, Ganganagar</p>
+      <a href="https://maps.google.com/?q=Chicago+Pizza+Ganganagar" target="_blank">View on Google Maps</a>
+
+      <h3 style="margin:14px 0 6px">📞 Contact</h3>
+      <p style="margin:6px 0">Call us: <a href="tel:8535013801">8535013801</a></p>
+      <button onclick="window.location.href='tel:8535013801'">Call Now</button>
+
+      <p style="margin-top:16px;color:#ccc">© 2025 Chicago Pizza Ganganagar</p>
+    </footer>
+
+  </div> <!-- container -->
+
+  <script>
+    // ----- NAV / TAB LOGIC -----
+    const navBtns = document.querySelectorAll('.navbtn');
+    const categories = document.querySelectorAll('.category');
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        navBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        categories.forEach(c => {
+          c.style.display = (c.dataset.cat === cat) ? (cat === 'contact' ? 'block' : 'grid') : 'none';
+        });
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+    });
+
+    // default show pizzas
+    window.addEventListener('load', ()=> {
+      document.querySelector('.navbtn.active').click();
+      // set the restaurant number in code (restaurant's WA number without +)
+      window.REST_NUMBER = "918535013801"; // 91 + 8535013801
+      window.MIN_ORDER = 0;
+    });
+
+    // ----- PREVIEW / PREFILL -----
+    function preview(name){
+      alert(name + " — Select size & order from the form below.");
+      document.querySelector('[data-cat="contact"]').style.display='block';
+      document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+      document.querySelector('.navbtn[data-cat="contact"]').classList.add('active');
+      document.getElementById('formItem').value = name;
+      document.getElementById('selectedItem').innerText = name;
+      document.getElementById('formSize').value = 'M';
+      document.getElementById('formQty').value = 1;
+      document.getElementById('formPhone').focus();
+      document.getElementById('formItem').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+
+    
+    function prefill(btn){
+      const card = btn.closest('.card');
+      const name = card.querySelector('h3')?.innerText || '';
+      const price = card.querySelector('.price-row span')?.innerText || '';
+      document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+      document.querySelector('.navbtn[data-cat="contact"]').classList.add('active');
+      categories.forEach(c=> c.style.display = (c.dataset.cat === 'contact') ? 'block' : 'none');
+      document.getElementById('formItem').value = name + (price ? " ("+price+")" : "");
+      document.getElementById('selectedItem').innerText = name + (price ? " — "+price : "");
+      document.getElementById('formSize').value = 'M';
+      document.getElementById('formQty').value = 1;
+      document.getElementById('formPhone').focus();
+    }
+
+    // allow Enter to submit
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')){ 
+        e.preventDefault();
+        placeOrder();
+      }
+    });
+
+    // ----- PLACE ORDER (WhatsApp) -----
+    function placeOrder(){
+      const item = document.getElementById('formItem').value.trim();
+      const size = document.getElementById('formSize').value;
+      const qty = parseInt(document.getElementById('formQty').value || "1", 10);
+      const phone = document.getElementById('formPhone').value.trim();
+      const address = document.getElementById('formAddress').value.trim();
+
+      if(!item || !phone || !address || !qty){
+        alert("Please fill Item, Phone, Quantity and Address.");
+        return;
+      }
+
+      // simple price mapping (approx) to enforce min order - adjust as needed
+      const sizePrice = { 'S':110, 'M':250, 'L':400, 'K':600 };
+      const unit = sizePrice[size] || 250;
+      const total = unit * qty;
+
+      
+
+      // build message with item + size
+      const messageLines = [
+        "Hello, I'd like to place an order from *Chicago Pizza Ganganagar*:",
+        "",
+        `*Item:* ${item}`,
+        `*Size:* ${size}`,
+        `*Quantity:* ${qty}`,
+        `*Customer Phone:* ${phone}`,
+        `*Address:* ${address}`,
+        "",
+        `*Estimated Total:* ₹${total}`,
+        "",
+        "Please confirm and share estimated delivery time."
+      ];
+      // join with encoded newline
+      const msg = encodeURIComponent(messageLines.join("\n"));
+
+      // open wa.me with restaurant number
+      const wa = window.REST_NUMBER || "918535013801";
+      const url = `https://wa.me/${wa}?text=${msg}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
